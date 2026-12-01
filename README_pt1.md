@@ -5,3 +5,13 @@ Used Gemini for brainstorming about what type of variable to use for the coordin
 
 Used Cursor to debug why validateInput was making me always get the 'coordinates out of bounds' error.
 Prompt: I am having an issue with the validateInput, it seems to be giving me the coordinate out of bounds warning even if I input coordinates that for sure exist on my board. could you please check what I am missing?
+
+Used Cursor to separate main file into several sub files. Prompt: I should separate the code into different files to keep the main file from getting too long, how would you suggest to do that?
+
+On Mac:
+Compile with: g++ main.cpp board.cpp ships.cpp turns.cpp -o battleships.out
+Play with: ./battleships.out
+
+On Windows:
+Compile with: g++ main.cpp board.cpp ships.cpp turns.cpp -o battleships.out
+Play with: ./battleships.out
