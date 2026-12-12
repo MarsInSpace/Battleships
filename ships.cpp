@@ -1,8 +1,7 @@
+#include <iostream>
 #include "ships.h"
 
-#include <cstdlib>
-
-using namespace std;
+using std::cout, std::cin, std::endl, std::string;
 
 void initShips(ship ships[TOTAL_SHIPS]) {
     for (int i = 0; i < TOTAL_SHIPS; i++) {

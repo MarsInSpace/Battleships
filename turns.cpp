@@ -1,13 +1,10 @@
 #include "turns.h"
 
 #include <cctype>
-#include <cstdlib>
 #include <iostream>
 #include <string>
 
-//Note for teacher: 
-// Hey, ich benutze trotzdem namespace std weil ich weiß wie das geht und es einfacher ist als nur für cout zu benutzen.
-using namespace std;
+using std::cout, std::cin, std::endl, std::string;
 
 struct targetCoordinates validateInput(int board[MAX_ROWS][MAX_COLUMNS]) {
     struct targetCoordinates coordinates;
@@ -30,7 +27,7 @@ struct targetCoordinates validateInput(int board[MAX_ROWS][MAX_COLUMNS]) {
 
         //check for exit game input
         if (input == "Q" || input == "q") {
-            cout << "Exiting game..." << std::endl;
+            cout << "Exiting game..." << endl;
             exit(0);
         }
 

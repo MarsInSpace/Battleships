@@ -3,7 +3,7 @@
 #include <iostream>
 #include <iomanip>
 
-using namespace std;
+using std::cout, std::cin, std::endl, std::setw;
 
 void initBoard(int board[MAX_ROWS][MAX_COLUMNS]) {
     for (int x = 0; x < MAX_ROWS; x++){

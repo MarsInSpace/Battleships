@@ -6,7 +6,7 @@
 #include <ctime>
 #include <iostream>
 
-using namespace std;
+using std::cout, std::cin, std::endl;
 
 int main() {
     bool isRunning = true;
