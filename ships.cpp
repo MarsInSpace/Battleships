@@ -37,17 +37,17 @@ struct hitbox getHitbox(ship ship, int board[MAX_ROWS][MAX_COLUMNS], unsigned sh
     return bounds;
 }
 
-bool isShipPlaceable(ship ship, int board[MAX_ROWS][MAX_COLUMNS], unsigned short row, unsigned short column, unsigned short orientation) {
+bool isShipPlaceable(const ship* ship, int board[MAX_ROWS][MAX_COLUMNS], unsigned short row, unsigned short column, unsigned short orientation) {
     //check if starting coordinate is out of bounds
     if (row < 0 || row >= MAX_ROWS || column < 0 || column >= MAX_COLUMNS) return false;
 
     //check if right most position of vertical ship is within bounds
-    if (orientation == VERTICAL && row + ship.shipLength - 1 >= MAX_ROWS) return false;
+    if (orientation == VERTICAL && row + ship->shipLength - 1 >= MAX_ROWS) return false;
 
     //check if right most position of horizontal ship is within bounds
-    else if (orientation == HORIZONTAL && column + ship.shipLength - 1 >= MAX_COLUMNS) return false;
+    else if (orientation == HORIZONTAL && column + ship->shipLength - 1 >= MAX_COLUMNS) return false;
 
-    hitbox ship_hitbox = getHitbox(ship, board, row, column, orientation);
+    hitbox ship_hitbox = getHitbox(*ship, board, row, column, orientation);
 
     //check if area of and around ship is clear
     for (int i = ship_hitbox.starting_row; i <= ship_hitbox.ending_row; i++) {
@@ -62,14 +62,14 @@ bool isShipPlaceable(ship ship, int board[MAX_ROWS][MAX_COLUMNS], unsigned short
 }
 
 //places ships on player board and enemy board
-void placeShip(ship ship, int board[MAX_ROWS][MAX_COLUMNS], unsigned short row, unsigned short column, unsigned short orientation) {
+void placeShip(const ship* ship, int board[MAX_ROWS][MAX_COLUMNS], unsigned short row, unsigned short column, unsigned short orientation) {
     if (orientation == VERTICAL) {
-        for (int i = row; i < row + ship.shipLength; i++) {
+        for (int i = row; i < row + ship->shipLength; i++) {
             board[i][column] = OCCUPIED;
         }
     }
     else if (orientation == HORIZONTAL) {
-        for (int i = column; i < column + ship.shipLength; i++) {
+        for (int i = column; i < column + ship->shipLength; i++) {
             board[row][i] = OCCUPIED;
         }
     }
@@ -89,7 +89,7 @@ void placeShipRandom(ship ship, int board[MAX_ROWS][MAX_COLUMNS]) {
         //choose random orientation
         rand_orientation = getRandom(2);
         
-    } while (!isShipPlaceable(ship, board, rand_row, rand_column, rand_orientation));
+    } while (!isShipPlaceable(&ship, board, rand_row, rand_column, rand_orientation));
 
-    placeShip(ship, board, rand_row, rand_column, rand_orientation);
+    placeShip(&ship, board, rand_row, rand_column, rand_orientation);
 }

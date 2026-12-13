@@ -37,10 +37,10 @@ int main() {
     initShips(player_ships);
     initShips(enemy_ships);
 
-    for (ship s : player_ships){
+    for (ship& s : player_ships){
         placeShipRandom(s, player_board);
     }
-    for (ship s : enemy_ships){
+    for (ship& s : enemy_ships){
         placeShipRandom(s, enemy_board);
     }
 

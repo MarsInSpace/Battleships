@@ -12,7 +12,7 @@ Open your terminal in the project directory and run:
 
 * **Compile with:**
   ```bash
-  g++ main.cpp board.cpp ships.cpp turns.cpp -o battleships.out
+  g++ -std=c++20 main.cpp board.cpp ships.cpp turns.cpp -o battleships.out
   ```
 * **Play with:**
   ```bash
@@ -28,7 +28,7 @@ Open the project folder, right-click an empty space, and select **Open in Termin
 
 * **Compile with:**
   ```powershell
-  g++ main.cpp board.cpp ships.cpp turns.cpp -o battleships.exe
+  g++ -std=c++20 main.cpp board.cpp ships.cpp turns.cpp -o battleships.exe
   ```
 * **Play with:**
   ```powershell
